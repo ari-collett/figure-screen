@@ -297,7 +297,20 @@ def main(argv=None):
     items = []
     npages = 0
     if args.pdf:
-        doc = pymupdf.open(args.pdf)
+        if not os.path.exists(args.pdf):
+            print(f"no such file: {args.pdf}")
+            return 2
+        if not os.path.isfile(args.pdf):
+            print(f"not a file: {args.pdf}")
+            return 2
+        try:
+            doc = pymupdf.open(args.pdf)
+        except Exception as exc:
+            print(f"could not open {args.pdf} as a PDF: {type(exc).__name__}: {exc}")
+            return 2
+        if doc.needs_pass:
+            print(f"{args.pdf} is password-protected; unlock it first.")
+            return 2
         npages = len(doc)
         items += pdf_rasters(doc)
     if args.panels:
