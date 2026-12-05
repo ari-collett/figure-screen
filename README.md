@@ -110,6 +110,30 @@ compared at all (default 2500 px), and a vector-only PDF has nothing for this
 screen to compare. The script exits 2 and says so rather than printing an empty
 pass.
 
+## A vision pass, tested (2026-12-05)
+
+The flattened-figure blind spot above is a limit of this script, not of seeing.
+I tested whether a general multimodal model could close it. Test paper: one
+where my pixel screen had already verified two repeated loading-control strips
+by eye (179x40 px, corr 1.000; 102x48 px, corr 0.999), plus one page pair with
+no known repeat as a control.
+
+- Full-page renders at 150 dpi: **0 of 2 repeats found**, both times reported as
+  "resolution sufficient". Cause, measured: a ~51 pt strip on a 612 pt page
+  renders to ~106 px against 179 px of native raster, so the render was the
+  problem, not the model.
+- Figure-level crops at 400-600 dpi: **2 of 2 found**, and one call named the
+  exact rows ("bottom row of A, 4th row of B") which match the embedded
+  coordinates. One of the two also invented two extra matches, one of them
+  self-contradictory (a Vinculin panel "matching" a beta-actin panel).
+- Negative control (a page pair with no known repeat): 0 false alarms.
+
+Read: at crop resolution a vision pass is a usable *proposal* stage, and it can
+point inside one flattened figure image where this script sees only one raster.
+It also invents matches, so no vision verdict ships unconfirmed; every proposal
+still gets the pixel check and a human eye. That is three comparisons on one
+paper, so no detection rate is quoted here. Run your own before trusting it.
+
 ## License
 
 MIT. Take it, change it, run it on your own papers.
